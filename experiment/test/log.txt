@@ -1,0 +1,982 @@
+WaveletINR(
+  (NerSPNet): NerSPNet(
+    (conv_first): Conv2d(1, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (patch_embed): PatchEmbed(
+      (norm): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+    )
+    (patch_unembed): PatchUnEmbed()
+    (pos_drop): Dropout(p=0.0, inplace=False)
+    (layers): ModuleList(
+      (0): DoublebranchFeatureExtractionBlock(
+        (DFEB): DoubleBranchBlock(
+          (FIEB): ModuleList(
+            (0): SwinTransformerBlock(
+              (norm1): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              (attn): WindowAttention(
+                dim=288, window_size=(8, 8), num_heads=6
+                (qkv): Linear(in_features=180, out_features=540, bias=True)
+                (attn_drop): Dropout(p=0.0, inplace=False)
+                (proj): Linear(in_features=180, out_features=180, bias=True)
+                (proj_drop): Dropout(p=0.0, inplace=False)
+                (softmax): Softmax(dim=-1)
+              )
+              (eca): EfficientChannelAttention(
+                (conv): Conv1d(1, 1, kernel_size=(5,), stride=(1,), padding=(2,), bias=False)
+                (sigmoid): Sigmoid()
+              )
+              (cross_window): CrossWindowInteraction(
+                (conv): Conv2d(180, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=180, bias=False)
+                (norm): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              )
+              (drop_path): Identity()
+              (norm2): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              (mlp): Mlp(
+                (fc1): Linear(in_features=180, out_features=360, bias=True)
+                (act): GELU(approximate='none')
+                (fc2): Linear(in_features=360, out_features=180, bias=True)
+                (drop): Dropout(p=0.0, inplace=False)
+              )
+            )
+            (1): SwinTransformerBlock(
+              (norm1): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              (attn): WindowAttention(
+                dim=288, window_size=(8, 8), num_heads=6
+                (qkv): Linear(in_features=180, out_features=540, bias=True)
+                (attn_drop): Dropout(p=0.0, inplace=False)
+                (proj): Linear(in_features=180, out_features=180, bias=True)
+                (proj_drop): Dropout(p=0.0, inplace=False)
+                (softmax): Softmax(dim=-1)
+              )
+              (eca): EfficientChannelAttention(
+                (conv): Conv1d(1, 1, kernel_size=(5,), stride=(1,), padding=(2,), bias=False)
+                (sigmoid): Sigmoid()
+              )
+              (cross_window): CrossWindowInteraction(
+                (conv): Conv2d(180, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=180, bias=False)
+                (norm): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              )
+              (drop_path): DropPath(drop_prob=0.004)
+              (norm2): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              (mlp): Mlp(
+                (fc1): Linear(in_features=180, out_features=360, bias=True)
+                (act): GELU(approximate='none')
+                (fc2): Linear(in_features=360, out_features=180, bias=True)
+                (drop): Dropout(p=0.0, inplace=False)
+              )
+            )
+            (2): SwinTransformerBlock(
+              (norm1): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              (attn): WindowAttention(
+                dim=288, window_size=(8, 8), num_heads=6
+                (qkv): Linear(in_features=180, out_features=540, bias=True)
+                (attn_drop): Dropout(p=0.0, inplace=False)
+                (proj): Linear(in_features=180, out_features=180, bias=True)
+                (proj_drop): Dropout(p=0.0, inplace=False)
+                (softmax): Softmax(dim=-1)
+              )
+              (eca): EfficientChannelAttention(
+                (conv): Conv1d(1, 1, kernel_size=(5,), stride=(1,), padding=(2,), bias=False)
+                (sigmoid): Sigmoid()
+              )
+              (cross_window): CrossWindowInteraction(
+                (conv): Conv2d(180, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=180, bias=False)
+                (norm): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              )
+              (drop_path): DropPath(drop_prob=0.009)
+              (norm2): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              (mlp): Mlp(
+                (fc1): Linear(in_features=180, out_features=360, bias=True)
+                (act): GELU(approximate='none')
+                (fc2): Linear(in_features=360, out_features=180, bias=True)
+                (drop): Dropout(p=0.0, inplace=False)
+              )
+            )
+            (3): SwinTransformerBlock(
+              (norm1): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              (attn): WindowAttention(
+                dim=288, window_size=(8, 8), num_heads=6
+                (qkv): Linear(in_features=180, out_features=540, bias=True)
+                (attn_drop): Dropout(p=0.0, inplace=False)
+                (proj): Linear(in_features=180, out_features=180, bias=True)
+                (proj_drop): Dropout(p=0.0, inplace=False)
+                (softmax): Softmax(dim=-1)
+              )
+              (eca): EfficientChannelAttention(
+                (conv): Conv1d(1, 1, kernel_size=(5,), stride=(1,), padding=(2,), bias=False)
+                (sigmoid): Sigmoid()
+              )
+              (cross_window): CrossWindowInteraction(
+                (conv): Conv2d(180, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=180, bias=False)
+                (norm): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              )
+              (drop_path): DropPath(drop_prob=0.013)
+              (norm2): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              (mlp): Mlp(
+                (fc1): Linear(in_features=180, out_features=360, bias=True)
+                (act): GELU(approximate='none')
+                (fc2): Linear(in_features=360, out_features=180, bias=True)
+                (drop): Dropout(p=0.0, inplace=False)
+              )
+            )
+            (4): SwinTransformerBlock(
+              (norm1): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              (attn): WindowAttention(
+                dim=288, window_size=(8, 8), num_heads=6
+                (qkv): Linear(in_features=180, out_features=540, bias=True)
+                (attn_drop): Dropout(p=0.0, inplace=False)
+                (proj): Linear(in_features=180, out_features=180, bias=True)
+                (proj_drop): Dropout(p=0.0, inplace=False)
+                (softmax): Softmax(dim=-1)
+              )
+              (eca): EfficientChannelAttention(
+                (conv): Conv1d(1, 1, kernel_size=(5,), stride=(1,), padding=(2,), bias=False)
+                (sigmoid): Sigmoid()
+              )
+              (cross_window): CrossWindowInteraction(
+                (conv): Conv2d(180, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=180, bias=False)
+                (norm): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              )
+              (drop_path): DropPath(drop_prob=0.017)
+              (norm2): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              (mlp): Mlp(
+                (fc1): Linear(in_features=180, out_features=360, bias=True)
+                (act): GELU(approximate='none')
+                (fc2): Linear(in_features=360, out_features=180, bias=True)
+                (drop): Dropout(p=0.0, inplace=False)
+              )
+            )
+            (5): SwinTransformerBlock(
+              (norm1): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              (attn): WindowAttention(
+                dim=288, window_size=(8, 8), num_heads=6
+                (qkv): Linear(in_features=180, out_features=540, bias=True)
+                (attn_drop): Dropout(p=0.0, inplace=False)
+                (proj): Linear(in_features=180, out_features=180, bias=True)
+                (proj_drop): Dropout(p=0.0, inplace=False)
+                (softmax): Softmax(dim=-1)
+              )
+              (eca): EfficientChannelAttention(
+                (conv): Conv1d(1, 1, kernel_size=(5,), stride=(1,), padding=(2,), bias=False)
+                (sigmoid): Sigmoid()
+              )
+              (cross_window): CrossWindowInteraction(
+                (conv): Conv2d(180, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=180, bias=False)
+                (norm): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              )
+              (drop_path): DropPath(drop_prob=0.022)
+              (norm2): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              (mlp): Mlp(
+                (fc1): Linear(in_features=180, out_features=360, bias=True)
+                (act): GELU(approximate='none')
+                (fc2): Linear(in_features=360, out_features=180, bias=True)
+                (drop): Dropout(p=0.0, inplace=False)
+              )
+            )
+          )
+          (SIEB): Sequential(
+            (0): ResBlock(
+              (body): Sequential(
+                (0): Conv2d(180, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+                (1): ReLU()
+                (2): Conv2d(180, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+              )
+            )
+          )
+          (WaveletFrequencyFilter): WaveletFrequencyFilter(
+            (DWT): DWT()
+            (IWT): IWT()
+            (band_attention): ModuleList(
+              (0-3): 4 x EfficientChannelAttention(
+                (conv): Conv1d(1, 1, kernel_size=(5,), stride=(1,), padding=(2,), bias=False)
+                (sigmoid): Sigmoid()
+              )
+            )
+            (cross_window): CrossWindowInteraction(
+              (conv): Conv2d(180, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=180, bias=False)
+              (norm): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+            )
+            (fusion_weights): ExplicitParallelFusion(
+              (spatial_branch): Sequential(
+                (0): Conv2d(720, 12, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=4)
+                (1): GELU(approximate='none')
+                (2): AdaptiveAvgPool2d(output_size=1)
+              )
+              (freq_branch): Sequential(
+                (0): AdaptiveAvgPool2d(output_size=1)
+                (1): Conv2d(720, 12, kernel_size=(1, 1), stride=(1, 1))
+                (2): GELU(approximate='none')
+              )
+              (fusion): Sequential(
+                (0): Conv2d(24, 4, kernel_size=(1, 1), stride=(1, 1))
+                (1): Softmax(dim=1)
+              )
+            )
+            (low_freq_enhance): Sequential(
+              (0): Conv2d(180, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=180)
+              (1): Conv2d(180, 180, kernel_size=(1, 1), stride=(1, 1))
+              (2): GELU(approximate='none')
+            )
+            (high_freq_enhance): Sequential(
+              (0): Conv2d(540, 540, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=3)
+              (1): Conv2d(540, 540, kernel_size=(1, 1), stride=(1, 1))
+              (2): GELU(approximate='none')
+            )
+          )
+          (conv_first): Conv2d(1, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        )
+        (conv): Conv2d(360, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (token_embed): PatchEmbed()
+        (token_unembed): PatchUnEmbed()
+      )
+      (1): DoublebranchFeatureExtractionBlock(
+        (DFEB): DoubleBranchBlock(
+          (FIEB): ModuleList(
+            (0): SwinTransformerBlock(
+              (norm1): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              (attn): WindowAttention(
+                dim=288, window_size=(8, 8), num_heads=6
+                (qkv): Linear(in_features=180, out_features=540, bias=True)
+                (attn_drop): Dropout(p=0.0, inplace=False)
+                (proj): Linear(in_features=180, out_features=180, bias=True)
+                (proj_drop): Dropout(p=0.0, inplace=False)
+                (softmax): Softmax(dim=-1)
+              )
+              (eca): EfficientChannelAttention(
+                (conv): Conv1d(1, 1, kernel_size=(5,), stride=(1,), padding=(2,), bias=False)
+                (sigmoid): Sigmoid()
+              )
+              (cross_window): CrossWindowInteraction(
+                (conv): Conv2d(180, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=180, bias=False)
+                (norm): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              )
+              (drop_path): DropPath(drop_prob=0.026)
+              (norm2): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              (mlp): Mlp(
+                (fc1): Linear(in_features=180, out_features=360, bias=True)
+                (act): GELU(approximate='none')
+                (fc2): Linear(in_features=360, out_features=180, bias=True)
+                (drop): Dropout(p=0.0, inplace=False)
+              )
+            )
+            (1): SwinTransformerBlock(
+              (norm1): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              (attn): WindowAttention(
+                dim=288, window_size=(8, 8), num_heads=6
+                (qkv): Linear(in_features=180, out_features=540, bias=True)
+                (attn_drop): Dropout(p=0.0, inplace=False)
+                (proj): Linear(in_features=180, out_features=180, bias=True)
+                (proj_drop): Dropout(p=0.0, inplace=False)
+                (softmax): Softmax(dim=-1)
+              )
+              (eca): EfficientChannelAttention(
+                (conv): Conv1d(1, 1, kernel_size=(5,), stride=(1,), padding=(2,), bias=False)
+                (sigmoid): Sigmoid()
+              )
+              (cross_window): CrossWindowInteraction(
+                (conv): Conv2d(180, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=180, bias=False)
+                (norm): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              )
+              (drop_path): DropPath(drop_prob=0.030)
+              (norm2): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              (mlp): Mlp(
+                (fc1): Linear(in_features=180, out_features=360, bias=True)
+                (act): GELU(approximate='none')
+                (fc2): Linear(in_features=360, out_features=180, bias=True)
+                (drop): Dropout(p=0.0, inplace=False)
+              )
+            )
+            (2): SwinTransformerBlock(
+              (norm1): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              (attn): WindowAttention(
+                dim=288, window_size=(8, 8), num_heads=6
+                (qkv): Linear(in_features=180, out_features=540, bias=True)
+                (attn_drop): Dropout(p=0.0, inplace=False)
+                (proj): Linear(in_features=180, out_features=180, bias=True)
+                (proj_drop): Dropout(p=0.0, inplace=False)
+                (softmax): Softmax(dim=-1)
+              )
+              (eca): EfficientChannelAttention(
+                (conv): Conv1d(1, 1, kernel_size=(5,), stride=(1,), padding=(2,), bias=False)
+                (sigmoid): Sigmoid()
+              )
+              (cross_window): CrossWindowInteraction(
+                (conv): Conv2d(180, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=180, bias=False)
+                (norm): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              )
+              (drop_path): DropPath(drop_prob=0.035)
+              (norm2): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              (mlp): Mlp(
+                (fc1): Linear(in_features=180, out_features=360, bias=True)
+                (act): GELU(approximate='none')
+                (fc2): Linear(in_features=360, out_features=180, bias=True)
+                (drop): Dropout(p=0.0, inplace=False)
+              )
+            )
+            (3): SwinTransformerBlock(
+              (norm1): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              (attn): WindowAttention(
+                dim=288, window_size=(8, 8), num_heads=6
+                (qkv): Linear(in_features=180, out_features=540, bias=True)
+                (attn_drop): Dropout(p=0.0, inplace=False)
+                (proj): Linear(in_features=180, out_features=180, bias=True)
+                (proj_drop): Dropout(p=0.0, inplace=False)
+                (softmax): Softmax(dim=-1)
+              )
+              (eca): EfficientChannelAttention(
+                (conv): Conv1d(1, 1, kernel_size=(5,), stride=(1,), padding=(2,), bias=False)
+                (sigmoid): Sigmoid()
+              )
+              (cross_window): CrossWindowInteraction(
+                (conv): Conv2d(180, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=180, bias=False)
+                (norm): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              )
+              (drop_path): DropPath(drop_prob=0.039)
+              (norm2): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              (mlp): Mlp(
+                (fc1): Linear(in_features=180, out_features=360, bias=True)
+                (act): GELU(approximate='none')
+                (fc2): Linear(in_features=360, out_features=180, bias=True)
+                (drop): Dropout(p=0.0, inplace=False)
+              )
+            )
+            (4): SwinTransformerBlock(
+              (norm1): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              (attn): WindowAttention(
+                dim=288, window_size=(8, 8), num_heads=6
+                (qkv): Linear(in_features=180, out_features=540, bias=True)
+                (attn_drop): Dropout(p=0.0, inplace=False)
+                (proj): Linear(in_features=180, out_features=180, bias=True)
+                (proj_drop): Dropout(p=0.0, inplace=False)
+                (softmax): Softmax(dim=-1)
+              )
+              (eca): EfficientChannelAttention(
+                (conv): Conv1d(1, 1, kernel_size=(5,), stride=(1,), padding=(2,), bias=False)
+                (sigmoid): Sigmoid()
+              )
+              (cross_window): CrossWindowInteraction(
+                (conv): Conv2d(180, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=180, bias=False)
+                (norm): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              )
+              (drop_path): DropPath(drop_prob=0.043)
+              (norm2): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              (mlp): Mlp(
+                (fc1): Linear(in_features=180, out_features=360, bias=True)
+                (act): GELU(approximate='none')
+                (fc2): Linear(in_features=360, out_features=180, bias=True)
+                (drop): Dropout(p=0.0, inplace=False)
+              )
+            )
+            (5): SwinTransformerBlock(
+              (norm1): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              (attn): WindowAttention(
+                dim=288, window_size=(8, 8), num_heads=6
+                (qkv): Linear(in_features=180, out_features=540, bias=True)
+                (attn_drop): Dropout(p=0.0, inplace=False)
+                (proj): Linear(in_features=180, out_features=180, bias=True)
+                (proj_drop): Dropout(p=0.0, inplace=False)
+                (softmax): Softmax(dim=-1)
+              )
+              (eca): EfficientChannelAttention(
+                (conv): Conv1d(1, 1, kernel_size=(5,), stride=(1,), padding=(2,), bias=False)
+                (sigmoid): Sigmoid()
+              )
+              (cross_window): CrossWindowInteraction(
+                (conv): Conv2d(180, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=180, bias=False)
+                (norm): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              )
+              (drop_path): DropPath(drop_prob=0.048)
+              (norm2): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              (mlp): Mlp(
+                (fc1): Linear(in_features=180, out_features=360, bias=True)
+                (act): GELU(approximate='none')
+                (fc2): Linear(in_features=360, out_features=180, bias=True)
+                (drop): Dropout(p=0.0, inplace=False)
+              )
+            )
+          )
+          (SIEB): Sequential(
+            (0): ResBlock(
+              (body): Sequential(
+                (0): Conv2d(180, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+                (1): ReLU()
+                (2): Conv2d(180, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+              )
+            )
+          )
+          (WaveletFrequencyFilter): WaveletFrequencyFilter(
+            (DWT): DWT()
+            (IWT): IWT()
+            (band_attention): ModuleList(
+              (0-3): 4 x EfficientChannelAttention(
+                (conv): Conv1d(1, 1, kernel_size=(5,), stride=(1,), padding=(2,), bias=False)
+                (sigmoid): Sigmoid()
+              )
+            )
+            (cross_window): CrossWindowInteraction(
+              (conv): Conv2d(180, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=180, bias=False)
+              (norm): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+            )
+            (fusion_weights): ExplicitParallelFusion(
+              (spatial_branch): Sequential(
+                (0): Conv2d(720, 12, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=4)
+                (1): GELU(approximate='none')
+                (2): AdaptiveAvgPool2d(output_size=1)
+              )
+              (freq_branch): Sequential(
+                (0): AdaptiveAvgPool2d(output_size=1)
+                (1): Conv2d(720, 12, kernel_size=(1, 1), stride=(1, 1))
+                (2): GELU(approximate='none')
+              )
+              (fusion): Sequential(
+                (0): Conv2d(24, 4, kernel_size=(1, 1), stride=(1, 1))
+                (1): Softmax(dim=1)
+              )
+            )
+            (low_freq_enhance): Sequential(
+              (0): Conv2d(180, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=180)
+              (1): Conv2d(180, 180, kernel_size=(1, 1), stride=(1, 1))
+              (2): GELU(approximate='none')
+            )
+            (high_freq_enhance): Sequential(
+              (0): Conv2d(540, 540, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=3)
+              (1): Conv2d(540, 540, kernel_size=(1, 1), stride=(1, 1))
+              (2): GELU(approximate='none')
+            )
+          )
+          (conv_first): Conv2d(1, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        )
+        (conv): Conv2d(360, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (token_embed): PatchEmbed()
+        (token_unembed): PatchUnEmbed()
+      )
+      (2): DoublebranchFeatureExtractionBlock(
+        (DFEB): DoubleBranchBlock(
+          (FIEB): ModuleList(
+            (0): SwinTransformerBlock(
+              (norm1): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              (attn): WindowAttention(
+                dim=288, window_size=(8, 8), num_heads=6
+                (qkv): Linear(in_features=180, out_features=540, bias=True)
+                (attn_drop): Dropout(p=0.0, inplace=False)
+                (proj): Linear(in_features=180, out_features=180, bias=True)
+                (proj_drop): Dropout(p=0.0, inplace=False)
+                (softmax): Softmax(dim=-1)
+              )
+              (eca): EfficientChannelAttention(
+                (conv): Conv1d(1, 1, kernel_size=(5,), stride=(1,), padding=(2,), bias=False)
+                (sigmoid): Sigmoid()
+              )
+              (cross_window): CrossWindowInteraction(
+                (conv): Conv2d(180, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=180, bias=False)
+                (norm): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              )
+              (drop_path): DropPath(drop_prob=0.052)
+              (norm2): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              (mlp): Mlp(
+                (fc1): Linear(in_features=180, out_features=360, bias=True)
+                (act): GELU(approximate='none')
+                (fc2): Linear(in_features=360, out_features=180, bias=True)
+                (drop): Dropout(p=0.0, inplace=False)
+              )
+            )
+            (1): SwinTransformerBlock(
+              (norm1): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              (attn): WindowAttention(
+                dim=288, window_size=(8, 8), num_heads=6
+                (qkv): Linear(in_features=180, out_features=540, bias=True)
+                (attn_drop): Dropout(p=0.0, inplace=False)
+                (proj): Linear(in_features=180, out_features=180, bias=True)
+                (proj_drop): Dropout(p=0.0, inplace=False)
+                (softmax): Softmax(dim=-1)
+              )
+              (eca): EfficientChannelAttention(
+                (conv): Conv1d(1, 1, kernel_size=(5,), stride=(1,), padding=(2,), bias=False)
+                (sigmoid): Sigmoid()
+              )
+              (cross_window): CrossWindowInteraction(
+                (conv): Conv2d(180, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=180, bias=False)
+                (norm): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              )
+              (drop_path): DropPath(drop_prob=0.057)
+              (norm2): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              (mlp): Mlp(
+                (fc1): Linear(in_features=180, out_features=360, bias=True)
+                (act): GELU(approximate='none')
+                (fc2): Linear(in_features=360, out_features=180, bias=True)
+                (drop): Dropout(p=0.0, inplace=False)
+              )
+            )
+            (2): SwinTransformerBlock(
+              (norm1): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              (attn): WindowAttention(
+                dim=288, window_size=(8, 8), num_heads=6
+                (qkv): Linear(in_features=180, out_features=540, bias=True)
+                (attn_drop): Dropout(p=0.0, inplace=False)
+                (proj): Linear(in_features=180, out_features=180, bias=True)
+                (proj_drop): Dropout(p=0.0, inplace=False)
+                (softmax): Softmax(dim=-1)
+              )
+              (eca): EfficientChannelAttention(
+                (conv): Conv1d(1, 1, kernel_size=(5,), stride=(1,), padding=(2,), bias=False)
+                (sigmoid): Sigmoid()
+              )
+              (cross_window): CrossWindowInteraction(
+                (conv): Conv2d(180, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=180, bias=False)
+                (norm): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              )
+              (drop_path): DropPath(drop_prob=0.061)
+              (norm2): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              (mlp): Mlp(
+                (fc1): Linear(in_features=180, out_features=360, bias=True)
+                (act): GELU(approximate='none')
+                (fc2): Linear(in_features=360, out_features=180, bias=True)
+                (drop): Dropout(p=0.0, inplace=False)
+              )
+            )
+            (3): SwinTransformerBlock(
+              (norm1): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              (attn): WindowAttention(
+                dim=288, window_size=(8, 8), num_heads=6
+                (qkv): Linear(in_features=180, out_features=540, bias=True)
+                (attn_drop): Dropout(p=0.0, inplace=False)
+                (proj): Linear(in_features=180, out_features=180, bias=True)
+                (proj_drop): Dropout(p=0.0, inplace=False)
+                (softmax): Softmax(dim=-1)
+              )
+              (eca): EfficientChannelAttention(
+                (conv): Conv1d(1, 1, kernel_size=(5,), stride=(1,), padding=(2,), bias=False)
+                (sigmoid): Sigmoid()
+              )
+              (cross_window): CrossWindowInteraction(
+                (conv): Conv2d(180, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=180, bias=False)
+                (norm): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              )
+              (drop_path): DropPath(drop_prob=0.065)
+              (norm2): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              (mlp): Mlp(
+                (fc1): Linear(in_features=180, out_features=360, bias=True)
+                (act): GELU(approximate='none')
+                (fc2): Linear(in_features=360, out_features=180, bias=True)
+                (drop): Dropout(p=0.0, inplace=False)
+              )
+            )
+            (4): SwinTransformerBlock(
+              (norm1): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              (attn): WindowAttention(
+                dim=288, window_size=(8, 8), num_heads=6
+                (qkv): Linear(in_features=180, out_features=540, bias=True)
+                (attn_drop): Dropout(p=0.0, inplace=False)
+                (proj): Linear(in_features=180, out_features=180, bias=True)
+                (proj_drop): Dropout(p=0.0, inplace=False)
+                (softmax): Softmax(dim=-1)
+              )
+              (eca): EfficientChannelAttention(
+                (conv): Conv1d(1, 1, kernel_size=(5,), stride=(1,), padding=(2,), bias=False)
+                (sigmoid): Sigmoid()
+              )
+              (cross_window): CrossWindowInteraction(
+                (conv): Conv2d(180, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=180, bias=False)
+                (norm): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              )
+              (drop_path): DropPath(drop_prob=0.070)
+              (norm2): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              (mlp): Mlp(
+                (fc1): Linear(in_features=180, out_features=360, bias=True)
+                (act): GELU(approximate='none')
+                (fc2): Linear(in_features=360, out_features=180, bias=True)
+                (drop): Dropout(p=0.0, inplace=False)
+              )
+            )
+            (5): SwinTransformerBlock(
+              (norm1): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              (attn): WindowAttention(
+                dim=288, window_size=(8, 8), num_heads=6
+                (qkv): Linear(in_features=180, out_features=540, bias=True)
+                (attn_drop): Dropout(p=0.0, inplace=False)
+                (proj): Linear(in_features=180, out_features=180, bias=True)
+                (proj_drop): Dropout(p=0.0, inplace=False)
+                (softmax): Softmax(dim=-1)
+              )
+              (eca): EfficientChannelAttention(
+                (conv): Conv1d(1, 1, kernel_size=(5,), stride=(1,), padding=(2,), bias=False)
+                (sigmoid): Sigmoid()
+              )
+              (cross_window): CrossWindowInteraction(
+                (conv): Conv2d(180, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=180, bias=False)
+                (norm): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              )
+              (drop_path): DropPath(drop_prob=0.074)
+              (norm2): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              (mlp): Mlp(
+                (fc1): Linear(in_features=180, out_features=360, bias=True)
+                (act): GELU(approximate='none')
+                (fc2): Linear(in_features=360, out_features=180, bias=True)
+                (drop): Dropout(p=0.0, inplace=False)
+              )
+            )
+          )
+          (SIEB): Sequential(
+            (0): ResBlock(
+              (body): Sequential(
+                (0): Conv2d(180, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+                (1): ReLU()
+                (2): Conv2d(180, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+              )
+            )
+          )
+          (WaveletFrequencyFilter): WaveletFrequencyFilter(
+            (DWT): DWT()
+            (IWT): IWT()
+            (band_attention): ModuleList(
+              (0-3): 4 x EfficientChannelAttention(
+                (conv): Conv1d(1, 1, kernel_size=(5,), stride=(1,), padding=(2,), bias=False)
+                (sigmoid): Sigmoid()
+              )
+            )
+            (cross_window): CrossWindowInteraction(
+              (conv): Conv2d(180, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=180, bias=False)
+              (norm): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+            )
+            (fusion_weights): ExplicitParallelFusion(
+              (spatial_branch): Sequential(
+                (0): Conv2d(720, 12, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=4)
+                (1): GELU(approximate='none')
+                (2): AdaptiveAvgPool2d(output_size=1)
+              )
+              (freq_branch): Sequential(
+                (0): AdaptiveAvgPool2d(output_size=1)
+                (1): Conv2d(720, 12, kernel_size=(1, 1), stride=(1, 1))
+                (2): GELU(approximate='none')
+              )
+              (fusion): Sequential(
+                (0): Conv2d(24, 4, kernel_size=(1, 1), stride=(1, 1))
+                (1): Softmax(dim=1)
+              )
+            )
+            (low_freq_enhance): Sequential(
+              (0): Conv2d(180, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=180)
+              (1): Conv2d(180, 180, kernel_size=(1, 1), stride=(1, 1))
+              (2): GELU(approximate='none')
+            )
+            (high_freq_enhance): Sequential(
+              (0): Conv2d(540, 540, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=3)
+              (1): Conv2d(540, 540, kernel_size=(1, 1), stride=(1, 1))
+              (2): GELU(approximate='none')
+            )
+          )
+          (conv_first): Conv2d(1, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        )
+        (conv): Conv2d(360, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (token_embed): PatchEmbed()
+        (token_unembed): PatchUnEmbed()
+      )
+      (3): DoublebranchFeatureExtractionBlock(
+        (DFEB): DoubleBranchBlock(
+          (FIEB): ModuleList(
+            (0): SwinTransformerBlock(
+              (norm1): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              (attn): WindowAttention(
+                dim=288, window_size=(8, 8), num_heads=6
+                (qkv): Linear(in_features=180, out_features=540, bias=True)
+                (attn_drop): Dropout(p=0.0, inplace=False)
+                (proj): Linear(in_features=180, out_features=180, bias=True)
+                (proj_drop): Dropout(p=0.0, inplace=False)
+                (softmax): Softmax(dim=-1)
+              )
+              (eca): EfficientChannelAttention(
+                (conv): Conv1d(1, 1, kernel_size=(5,), stride=(1,), padding=(2,), bias=False)
+                (sigmoid): Sigmoid()
+              )
+              (cross_window): CrossWindowInteraction(
+                (conv): Conv2d(180, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=180, bias=False)
+                (norm): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              )
+              (drop_path): DropPath(drop_prob=0.078)
+              (norm2): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              (mlp): Mlp(
+                (fc1): Linear(in_features=180, out_features=360, bias=True)
+                (act): GELU(approximate='none')
+                (fc2): Linear(in_features=360, out_features=180, bias=True)
+                (drop): Dropout(p=0.0, inplace=False)
+              )
+            )
+            (1): SwinTransformerBlock(
+              (norm1): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              (attn): WindowAttention(
+                dim=288, window_size=(8, 8), num_heads=6
+                (qkv): Linear(in_features=180, out_features=540, bias=True)
+                (attn_drop): Dropout(p=0.0, inplace=False)
+                (proj): Linear(in_features=180, out_features=180, bias=True)
+                (proj_drop): Dropout(p=0.0, inplace=False)
+                (softmax): Softmax(dim=-1)
+              )
+              (eca): EfficientChannelAttention(
+                (conv): Conv1d(1, 1, kernel_size=(5,), stride=(1,), padding=(2,), bias=False)
+                (sigmoid): Sigmoid()
+              )
+              (cross_window): CrossWindowInteraction(
+                (conv): Conv2d(180, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=180, bias=False)
+                (norm): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              )
+              (drop_path): DropPath(drop_prob=0.083)
+              (norm2): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              (mlp): Mlp(
+                (fc1): Linear(in_features=180, out_features=360, bias=True)
+                (act): GELU(approximate='none')
+                (fc2): Linear(in_features=360, out_features=180, bias=True)
+                (drop): Dropout(p=0.0, inplace=False)
+              )
+            )
+            (2): SwinTransformerBlock(
+              (norm1): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              (attn): WindowAttention(
+                dim=288, window_size=(8, 8), num_heads=6
+                (qkv): Linear(in_features=180, out_features=540, bias=True)
+                (attn_drop): Dropout(p=0.0, inplace=False)
+                (proj): Linear(in_features=180, out_features=180, bias=True)
+                (proj_drop): Dropout(p=0.0, inplace=False)
+                (softmax): Softmax(dim=-1)
+              )
+              (eca): EfficientChannelAttention(
+                (conv): Conv1d(1, 1, kernel_size=(5,), stride=(1,), padding=(2,), bias=False)
+                (sigmoid): Sigmoid()
+              )
+              (cross_window): CrossWindowInteraction(
+                (conv): Conv2d(180, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=180, bias=False)
+                (norm): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              )
+              (drop_path): DropPath(drop_prob=0.087)
+              (norm2): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              (mlp): Mlp(
+                (fc1): Linear(in_features=180, out_features=360, bias=True)
+                (act): GELU(approximate='none')
+                (fc2): Linear(in_features=360, out_features=180, bias=True)
+                (drop): Dropout(p=0.0, inplace=False)
+              )
+            )
+            (3): SwinTransformerBlock(
+              (norm1): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              (attn): WindowAttention(
+                dim=288, window_size=(8, 8), num_heads=6
+                (qkv): Linear(in_features=180, out_features=540, bias=True)
+                (attn_drop): Dropout(p=0.0, inplace=False)
+                (proj): Linear(in_features=180, out_features=180, bias=True)
+                (proj_drop): Dropout(p=0.0, inplace=False)
+                (softmax): Softmax(dim=-1)
+              )
+              (eca): EfficientChannelAttention(
+                (conv): Conv1d(1, 1, kernel_size=(5,), stride=(1,), padding=(2,), bias=False)
+                (sigmoid): Sigmoid()
+              )
+              (cross_window): CrossWindowInteraction(
+                (conv): Conv2d(180, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=180, bias=False)
+                (norm): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              )
+              (drop_path): DropPath(drop_prob=0.091)
+              (norm2): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              (mlp): Mlp(
+                (fc1): Linear(in_features=180, out_features=360, bias=True)
+                (act): GELU(approximate='none')
+                (fc2): Linear(in_features=360, out_features=180, bias=True)
+                (drop): Dropout(p=0.0, inplace=False)
+              )
+            )
+            (4): SwinTransformerBlock(
+              (norm1): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              (attn): WindowAttention(
+                dim=288, window_size=(8, 8), num_heads=6
+                (qkv): Linear(in_features=180, out_features=540, bias=True)
+                (attn_drop): Dropout(p=0.0, inplace=False)
+                (proj): Linear(in_features=180, out_features=180, bias=True)
+                (proj_drop): Dropout(p=0.0, inplace=False)
+                (softmax): Softmax(dim=-1)
+              )
+              (eca): EfficientChannelAttention(
+                (conv): Conv1d(1, 1, kernel_size=(5,), stride=(1,), padding=(2,), bias=False)
+                (sigmoid): Sigmoid()
+              )
+              (cross_window): CrossWindowInteraction(
+                (conv): Conv2d(180, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=180, bias=False)
+                (norm): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              )
+              (drop_path): DropPath(drop_prob=0.096)
+              (norm2): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              (mlp): Mlp(
+                (fc1): Linear(in_features=180, out_features=360, bias=True)
+                (act): GELU(approximate='none')
+                (fc2): Linear(in_features=360, out_features=180, bias=True)
+                (drop): Dropout(p=0.0, inplace=False)
+              )
+            )
+            (5): SwinTransformerBlock(
+              (norm1): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              (attn): WindowAttention(
+                dim=288, window_size=(8, 8), num_heads=6
+                (qkv): Linear(in_features=180, out_features=540, bias=True)
+                (attn_drop): Dropout(p=0.0, inplace=False)
+                (proj): Linear(in_features=180, out_features=180, bias=True)
+                (proj_drop): Dropout(p=0.0, inplace=False)
+                (softmax): Softmax(dim=-1)
+              )
+              (eca): EfficientChannelAttention(
+                (conv): Conv1d(1, 1, kernel_size=(5,), stride=(1,), padding=(2,), bias=False)
+                (sigmoid): Sigmoid()
+              )
+              (cross_window): CrossWindowInteraction(
+                (conv): Conv2d(180, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=180, bias=False)
+                (norm): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              )
+              (drop_path): DropPath(drop_prob=0.100)
+              (norm2): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+              (mlp): Mlp(
+                (fc1): Linear(in_features=180, out_features=360, bias=True)
+                (act): GELU(approximate='none')
+                (fc2): Linear(in_features=360, out_features=180, bias=True)
+                (drop): Dropout(p=0.0, inplace=False)
+              )
+            )
+          )
+          (SIEB): Sequential(
+            (0): ResBlock(
+              (body): Sequential(
+                (0): Conv2d(180, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+                (1): ReLU()
+                (2): Conv2d(180, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+              )
+            )
+          )
+          (WaveletFrequencyFilter): WaveletFrequencyFilter(
+            (DWT): DWT()
+            (IWT): IWT()
+            (band_attention): ModuleList(
+              (0-3): 4 x EfficientChannelAttention(
+                (conv): Conv1d(1, 1, kernel_size=(5,), stride=(1,), padding=(2,), bias=False)
+                (sigmoid): Sigmoid()
+              )
+            )
+            (cross_window): CrossWindowInteraction(
+              (conv): Conv2d(180, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=180, bias=False)
+              (norm): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+            )
+            (fusion_weights): ExplicitParallelFusion(
+              (spatial_branch): Sequential(
+                (0): Conv2d(720, 12, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=4)
+                (1): GELU(approximate='none')
+                (2): AdaptiveAvgPool2d(output_size=1)
+              )
+              (freq_branch): Sequential(
+                (0): AdaptiveAvgPool2d(output_size=1)
+                (1): Conv2d(720, 12, kernel_size=(1, 1), stride=(1, 1))
+                (2): GELU(approximate='none')
+              )
+              (fusion): Sequential(
+                (0): Conv2d(24, 4, kernel_size=(1, 1), stride=(1, 1))
+                (1): Softmax(dim=1)
+              )
+            )
+            (low_freq_enhance): Sequential(
+              (0): Conv2d(180, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=180)
+              (1): Conv2d(180, 180, kernel_size=(1, 1), stride=(1, 1))
+              (2): GELU(approximate='none')
+            )
+            (high_freq_enhance): Sequential(
+              (0): Conv2d(540, 540, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=3)
+              (1): Conv2d(540, 540, kernel_size=(1, 1), stride=(1, 1))
+              (2): GELU(approximate='none')
+            )
+          )
+          (conv_first): Conv2d(1, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        )
+        (conv): Conv2d(360, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (token_embed): PatchEmbed()
+        (token_unembed): PatchUnEmbed()
+      )
+    )
+    (norm): LayerNorm((180,), eps=1e-05, elementwise_affine=True)
+    (conv_after_body): ResBlock(
+      (body): Sequential(
+        (0): Conv2d(180, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (1): ReLU()
+        (2): Conv2d(180, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      )
+    )
+    (conv_last): Conv2d(180, 1, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (NerSP): NerSP(
+      (guide_encoder): EDSR(
+        (sub_mean): MeanShift(3, 3, kernel_size=(1, 1), stride=(1, 1))
+        (add_mean): MeanShift(3, 3, kernel_size=(1, 1), stride=(1, 1))
+        (head): Sequential(
+          (0): Conv2d(1, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        )
+        (body): Sequential(
+          (0): ResBlock(
+            (body): Sequential(
+              (0): Conv2d(32, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+              (1): ReLU(inplace=True)
+              (2): Conv2d(32, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+            )
+          )
+          (1): ResBlock(
+            (body): Sequential(
+              (0): Conv2d(32, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+              (1): ReLU(inplace=True)
+              (2): Conv2d(32, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+            )
+          )
+          (2): ResBlock(
+            (body): Sequential(
+              (0): Conv2d(32, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+              (1): ReLU(inplace=True)
+              (2): Conv2d(32, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+            )
+          )
+          (3): ResBlock(
+            (body): Sequential(
+              (0): Conv2d(32, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+              (1): ReLU(inplace=True)
+              (2): Conv2d(32, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+            )
+          )
+          (4): ResBlock(
+            (body): Sequential(
+              (0): Conv2d(32, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+              (1): ReLU(inplace=True)
+              (2): Conv2d(32, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+            )
+          )
+          (5): ResBlock(
+            (body): Sequential(
+              (0): Conv2d(32, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+              (1): ReLU(inplace=True)
+              (2): Conv2d(32, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+            )
+          )
+          (6): ResBlock(
+            (body): Sequential(
+              (0): Conv2d(32, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+              (1): ReLU(inplace=True)
+              (2): Conv2d(32, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+            )
+          )
+          (7): ResBlock(
+            (body): Sequential(
+              (0): Conv2d(32, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+              (1): ReLU(inplace=True)
+              (2): Conv2d(32, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+            )
+          )
+          (8): Conv2d(32, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        )
+      )
+      (imnet): MLP(
+        (layers): Sequential(
+          (0): Linear(in_features=35, out_features=128, bias=True)
+          (1): ReLU()
+          (2): Linear(in_features=128, out_features=64, bias=True)
+          (3): ReLU()
+          (4): Linear(in_features=64, out_features=1, bias=True)
+        )
+      )
+    )
+  )
+)
