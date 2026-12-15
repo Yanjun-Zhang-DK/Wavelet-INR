@@ -44,8 +44,6 @@ Install the dependencies with:
 pip install torch==2.0.1+cu117 numpy scikit-image==0.19.3 imageio matplotlib==3.6.3 tqdm timm==0.9.12
 
 
-这是**第 2 段（Usage → Dataset）**：
-
 ```markdown
 ---
 
@@ -58,8 +56,6 @@ pip install torch==2.0.1+cu117 numpy scikit-image==0.19.3 imageio matplotlib==3.
 ```bash
 python main.py
 
-
-这是**第 3 段（Pretrained Weights → 结尾）**：
 
 ```markdown
 ---
