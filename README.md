@@ -1,4 +1,4 @@
-# Wavelet-INR 🌀
+# Wavelet-INR 
 
 > **Wavelet feature guided implicit neural representation in fast electron paramagnetic resonance imaging**
 
@@ -55,7 +55,7 @@ We provide **clean** and **dirty** files for a test phantom:
 | Type | File path |
 | :---: | :--- |
 | ✅ Clean | `src/data/clean_0.08.mat` |
-| ❌ Dirty | `src/data/dirty_50_0.08.mat` |
+| ✅ Dirty | `src/data/dirty_50_0.08.mat` |
 
 > **Training dataset**：Data will be available on request.
 
