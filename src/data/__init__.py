@@ -45,7 +45,7 @@ class Data:
 
             train_dataFile = 'D:/Dr/five/data/train/train_data_clear.mat'
             train_data = scio.loadmat(train_dataFile)
-            train_dataFile2 = 'D:/Dr/five/data/train/train_data_dirty_10views.mat'
+            train_dataFile2 = 'D:/Dr/five/data/train/train_data_dirty_50views.mat'
             train_data2 = scio.loadmat(train_dataFile2)
 
             train_dataset = load_data(train_data, train_data2)
@@ -55,7 +55,7 @@ class Data:
 
         test_dataFile = 'D:/Dr/five/data/test/test_data_clear.mat'
         test_data = scio.loadmat(test_dataFile)
-        test_dataFile2 = 'D:/Dr/five/data/test/test_data_dirty_10views.mat'
+        test_dataFile2 = 'D:/Dr/five/data/test/test_data_dirty_50views.mat'
         test_data2 = scio.loadmat(test_dataFile2)
 
         test_dataset = load_data(test_data, test_data2)
@@ -65,7 +65,7 @@ class Data:
 
         valid_dataFile = 'D:/Dr/five/data/valid/val_data_clear.mat'
         valid_data = scio.loadmat(valid_dataFile)
-        valid_dataFile2 = 'D:/Dr/five/data/valid/val_data_dirty_10views.mat'
+        valid_dataFile2 = 'D:/Dr/five/data/valid/val_data_dirty_50views.mat'
         valid_data2 = scio.loadmat(valid_dataFile2)
 
         val_dataset = load_data(valid_data, valid_data2)

@@ -45,7 +45,7 @@ class WaveletINR(nn.Module):
 
     def forward(self, x):
         _, _, H, W = x.shape
-        "主实验"
+        # Main experiment
         x = self.NerSPNet(x)
 
         return x

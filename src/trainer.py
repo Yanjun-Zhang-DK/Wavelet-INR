@@ -14,51 +14,36 @@ import cv2
 import numpy as np
 
 
-# os.environ["CUDA_VISIBLE_DEVICES"] = "6, 7" # 不限制GPU可以直接删除这行代码
+# os.environ["CUDA_VISIBLE_DEVICES"] = "6, 7" #
 
-def calculate_nrmse(input_img, target_img):
-    """
-    Calculate the nRMSE
-    Args:
-        input_img
-        target_img
-    Return:
-        nRMSE
-    """
+def calculate_nrmse2(input_img, target_img):
+
     if not isinstance(input_img, torch.Tensor):
         input_img = torch.tensor(input_img, dtype=torch.float32)
     if not isinstance(target_img, torch.Tensor):
         target_img = torch.tensor(target_img, dtype=torch.float32)
 
-    # MSE
-    mse = F.mse_loss(input_img, target_img)
+    # float
+    input_img = input_img.float()
+    target_img = target_img.float()
 
     # RMSE
+    mse = torch.mean((input_img - target_img) ** 2)
     rmse = torch.sqrt(mse)
 
-    # Normalization
-    value_range = target_img.max() - target_img.min() + 1e-8
+    # sqrt(mean(target^2))
+    target_rms = torch.sqrt(torch.mean(target_img ** 2))
 
-    # Avoid division by zero
-    if value_range == 0:
+    if target_rms.item() == 0:
         return float('inf')
 
-    nrmse = rmse / value_range
+    nrmse = rmse / target_rms
 
     return nrmse.item()
 
 
 def calculate_pcc(input_img, target_img):
-    """
-     PCC
 
-    Args:
-        input_img
-        target_img
-
-    Returns:
-        PCC
-    """
     if not isinstance(input_img, torch.Tensor):
         input_img = torch.tensor(input_img, dtype=torch.float32)
     if not isinstance(target_img, torch.Tensor):
@@ -109,6 +94,7 @@ class Trainer():
         self.error_last = 1e8
 
         self.dwt = utility.DWT()
+        self.best_val_loss = float('inf')
 
     def _padding(self, x, scale):
         delta_H = 0
@@ -165,7 +151,7 @@ class Trainer():
 
         # val
         best_val_loss = float('inf')
-        path = 'model/output_500/'
+        path = 'model/output_500/'   # path = 'model/output_500/'
         device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 
         timer_data, timer_model = utility.timer(), utility.timer()
@@ -178,7 +164,7 @@ class Trainer():
             timer_model.tic()
 
             self.optimizer.zero_grad()
-            sr = self.model(lr) # sr = self.model(lr, 0)
+            sr = self.model(lr)
 
             loss = self.loss(sr, hr)
             loss.backward()
@@ -207,7 +193,7 @@ class Trainer():
         self.optimizer.schedule()
 
         # evaluate
-        if epoch % 5 == 0:
+        if epoch % 1 == 0:
             self.model.eval()
             val_loss = 0.0
             all_outputs, all_targets = [], []
@@ -228,7 +214,7 @@ class Trainer():
                 all_targets = torch.cat(all_targets)
 
                 val_loss /= len(self.loader_val)
-                nrmse = calculate_nrmse(all_outputs, all_targets)
+                nrmse = calculate_nrmse2(all_outputs, all_targets)
                 pcc = calculate_pcc(all_outputs, all_targets)
 
                 self.ckp.write_log('[Epoch {}/{}]\tVal Loss: {:.6f}\tnRMSE: {:.6f}\tPCC: {:.6f}'.format(
@@ -239,8 +225,8 @@ class Trainer():
                     pcc
                 ))
 
-                if val_loss < best_val_loss:
-                    best_val_loss = val_loss
+                if val_loss < self.best_val_loss:
+                    self.best_val_loss = val_loss
                     torch.save(self.model.state_dict(), 'best_model.pth')
 
         self.model.train()

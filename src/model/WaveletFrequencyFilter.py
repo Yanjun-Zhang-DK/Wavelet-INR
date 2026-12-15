@@ -104,193 +104,7 @@ class CrossWindowInteraction(nn.Module):
         x = x.view(B, C, H * W).transpose(1, 2)
         return self.norm(x)  # 层归一化防止数值爆炸
 
-"=========通道等于4========"
-"""class WaveletFrequencyFilter(nn.Module):
-    def __init__(self, channels, reduction_ratio=16):
-        super(WaveletFrequencyFilter, self).__init__()
-        self.DWT = DWT()
-        self.IWT = IWT()
 
-        # 为每个频带（LL, HL, LH, HH）创建独立的滤波器
-        self.frequency_filters = nn.ModuleList([
-            nn.Sequential(
-                nn.Linear(1, 1),  # 单通道直接映射
-                nn.Sigmoid()
-
-            ) for _ in range(4)  # 4个频带
-        ])
-
-    def forward(self, x):
-        # Step 1: 小波分解
-        x_dwt = self.DWT(x)  # [B, C*4, H/2, W/2]
-        B, C, H, W = x_dwt.shape
-
-        # Step 2: 分频带处理
-        weighted_bands = []
-        for i in range(4):
-            band = x_dwt[:, i:i + 1, :, :]  # 提取第i个频带 [B,1,H/2,W/2]
-            # 对当前频带计算注意力权重
-            gap = F.adaptive_avg_pool2d(band, 1).view(B, 1)  # [B,1]
-            freq_weights = self.frequency_filters[i](gap)  # [B,1]
-
-            # 应用频带专属的权重
-            weighted_band = band * freq_weights.view(B, 1, 1, 1)
-            weighted_bands.append(weighted_band)
-
-        # 合并处理后的频带
-        filtered_dwt = torch.cat(weighted_bands, dim=1)  # [B,4,H/2,W/2]
-
-        # Step 3: 小波重构
-        out = self.IWT(filtered_dwt)
-        return out"""
-
-"=========通道等于180========"
-
-"""class Mlp(nn.Module):
-    def __init__(self, in_features, hidden_features=None, out_features=None, act_layer=nn.GELU, drop=0.):
-        super().__init__()
-        out_features = out_features  # out_features = out_features or in_features
-        hidden_features = hidden_features  # hidden_features = hidden_features or in_features
-        self.fc1 = nn.Linear(in_features, hidden_features)
-        self.act = act_layer()
-        self.fc2 = nn.Linear(hidden_features, out_features)
-        self.drop = nn.Dropout(drop)
-
-    def forward(self, x):
-        x = self.fc1(x)
-        x = self.act(x)
-        x = self.drop(x)
-        x = self.fc2(x)
-        x = self.drop(x)
-        return x
-class WaveletFrequencyFilter(nn.Module):
-    def __init__(self, channels, reduction_ratio=18):
-        super(WaveletFrequencyFilter, self).__init__()
-        self.DWT = DWT()
-        self.IWT = IWT()
-
-        self.frequency_filters = nn.ModuleList([
-            nn.Sequential(
-                Mlp(channels, channels // reduction_ratio, channels),  #
-                nn.Softmax(dim=1)  # 对四个频带的权重归一化 改了之后
-                # nn.Sigmoid()  # 保留Sigmoid确保权重在[0,1]
-            ) for _ in range(4)
-        ])
-
-
-    def forward(self, x):
-        residual = x  # 保存原始输入
-        # Step 1: 小波分解
-        x_dwt = self.DWT(x)  # [B, C*4, H/2, W/2]
-        B, C, H, W = x_dwt.shape
-        original_channels = C // 4
-
-        # Step 2: 分频带处理
-        bands = torch.split(x_dwt, original_channels, dim=1)  # 拆分为4个频带
-        weighted_bands = []
-
-        for i, band in enumerate(bands):
-            # 对当前频带计算注意力权重
-            gap = F.adaptive_avg_pool2d(band, 1).view(B, -1)  # [B, C]
-            freq_weights = self.frequency_filters[i](gap)  # 使用对应的滤波器
-            freq_weights = freq_weights.view(B, original_channels, 1, 1)
-
-            # 应用频带专属的权重
-            weighted_band = band * freq_weights
-            weighted_bands.append(weighted_band)
-
-        # 合并处理后的频带
-        filtered_dwt = torch.cat(weighted_bands, dim=1)  # [B, C*4, H/2, W/2]
-
-        # Step 3: 小波重构
-        out = self.IWT(filtered_dwt)
-        return out + residual"""
-
-"=================第二种=================="
-"""class WaveletFrequencyFilter(nn.Module):
-    def __init__(self, channels, reduction_ratio=16, gamma=2, b=1):
-        super().__init__()
-        self.DWT = DWT()
-        self.IWT = IWT()
-
-        # 频带注意力部分（改进的ECA设计）
-        self.band_attention = nn.ModuleList([
-            EfficientChannelAttention(channels, gamma, b) for _ in range(4)
-        ])
-
-        # 跨窗口交互模块
-        self.cross_window = CrossWindowInteraction(channels, window_size=3)
-
-        # 频带融合权重生成
-        self.fusion_weights = nn.Sequential(
-            nn.Conv2d(channels * 4, channels // reduction_ratio, 1),
-            nn.ReLU(),
-            nn.Conv2d(channels // reduction_ratio, 4, 1),
-            nn.Softmax(dim=1)
-        )
-
-        # 低频增强路径
-        self.low_freq_enhance = nn.Sequential(
-            nn.Conv2d(channels, channels, 3, padding=1, groups=channels),
-            nn.Conv2d(channels, channels, 1),
-            nn.GELU()
-        )
-
-        # 高频增强路径
-        self.high_freq_enhance = nn.Sequential(
-            nn.Conv2d(channels * 3, channels * 3, 3, padding=1, groups=3),
-            nn.Conv2d(channels * 3, channels * 3, 1),
-            nn.GELU()
-        )
-
-    def forward(self, x):
-        B, C, H, W = x.shape
-        residual = x
-
-        # 小波分解
-        x_dwt = self.DWT(x)  # [B, C*4, H/2, W/2]
-        bands = torch.split(x_dwt, C, dim=1)  # 拆分为4个频带
-
-        # 频带特异性处理
-        processed_bands = []
-        # 低频处理
-        ll_band = self.low_freq_enhance(bands[0])
-        processed_bands.append(self.band_attention[0](ll_band))  # LL+ECA
-
-        # 高频合并处理
-        high_bands = torch.cat(bands[1:], dim=1)  # [B, 3C, H/2, W/2]
-        high_bands = self.high_freq_enhance(high_bands)
-        h_bands = torch.split(high_bands, C, dim=1)  # 拆分为3个[B,C,...]
-
-        # 对每个高频带应用独立ECA
-        for i in range(3):
-            processed_bands.append(self.band_attention[i + 1](h_bands[i]))  # HL/LH/HH+ECA
-
-        # 频带融合
-        fusion_input = torch.cat(processed_bands, dim=1)  # [B, C*4, H/2, W/2]
-        weights = self.fusion_weights(F.adaptive_avg_pool2d(fusion_input, 1))  # [B, 4, 1, 1]
-
-        # 扩展权重到各频带空间尺寸 [B, 4, H/2, W/2]WaveletFrequencyFilter
-        spatial_weights = F.interpolate(weights, size=(H // 2, W // 2), mode='nearest')
-
-        # 按频带加权并保持通道维度
-        weighted_bands = [
-            processed_bands[i] * spatial_weights[:, i:i + 1]
-            for i in range(4)
-        ]
-        fused = torch.cat(weighted_bands, dim=1)  # [B, C*4, H/2, W/2]
-
-        # 小波重构
-        out = self.IWT(fused)
-
-        # 跨窗口交互
-        out = out.flatten(2).transpose(1, 2)  # [B, H*W, C]
-        out = self.cross_window(out, H, W)
-        out = out.transpose(1, 2).view(B, C, H, W)
-
-        return out + residual"""
-
-"=================第三种，改变了权重策略=================="
 class ExplicitParallelFusion(nn.Module):
     """"""
     def __init__(self, C, reduction=15):
@@ -325,25 +139,25 @@ class WaveletFrequencyFilter(nn.Module):
         self.DWT = DWT()
         self.IWT = IWT()
 
-        # 频带注意力部分（改进的ECA设计）
+        # Attention mechanism
         self.band_attention = nn.ModuleList([
             EfficientChannelAttention(channels, gamma, b) for _ in range(4)
         ])
 
-        # 跨窗口交互模块
+        # Cross-window interaction module
         self.cross_window = CrossWindowInteraction(channels, window_size=3)
 
-        # 频带融合权重生成
+        # Fusion weight generation
         self.fusion_weights = ExplicitParallelFusion(channels, reduction_ratio)
 
-        # 低频增强路径
+        # Low-frequency enhancement
         self.low_freq_enhance = nn.Sequential(
             nn.Conv2d(channels, channels, 3, padding=1, groups=channels),
             nn.Conv2d(channels, channels, 1),
             nn.GELU()
         )
 
-        # 高频增强路径
+        # High-frequency enhancement
         self.high_freq_enhance = nn.Sequential(
             nn.Conv2d(channels * 3, channels * 3, 3, padding=1, groups=3),
             nn.Conv2d(channels * 3, channels * 3, 1),
@@ -354,43 +168,39 @@ class WaveletFrequencyFilter(nn.Module):
         B, C, H, W = x.shape
         residual = x
 
-        # 小波分解
+        # Wavelet decomposition
         x_dwt = self.DWT(x)  # [B, C*4, H/2, W/2]
-        bands = torch.split(x_dwt, C, dim=1)  # 拆分为4个频带
+        bands = torch.split(x_dwt, C, dim=1)  #
 
-        # 频带特异性处理
         processed_bands = []
-        # 低频处理
+        # Low-frequency processing
         ll_band = self.low_freq_enhance(bands[0])
-        processed_bands.append(self.band_attention[0](ll_band))  # LL+ECA
+        processed_bands.append(self.band_attention[0](ll_band))
 
-        # 高频合并处理
+        # High-frequency merging processing
         high_bands = torch.cat(bands[1:], dim=1)  # [B, 3C, H/2, W/2]
         high_bands = self.high_freq_enhance(high_bands)
-        h_bands = torch.split(high_bands, C, dim=1)  # 拆分为3个[B,C,...]
+        h_bands = torch.split(high_bands, C, dim=1)  #
 
-        # 对每个高频带应用独立ECA
         for i in range(3):
             processed_bands.append(self.band_attention[i + 1](h_bands[i]))  # HL/LH/HH+ECA
 
-        # 频带融合
+        # Frequency band fusion
         fusion_input = torch.cat(processed_bands, dim=1)  # [B, C*4, H/2, W/2]
         weights = self.fusion_weights(fusion_input)  # [B, 4, 1, 1]
 
-        # 扩展权重到各频带空间尺寸 [B, 4, H/2, W/2]WaveletFrequencyFilter
         spatial_weights = F.interpolate(weights, size=(H // 2, W // 2), mode='nearest')
 
-        # 按频带加权并保持通道维度
         weighted_bands = [
             processed_bands[i] * spatial_weights[:, i:i + 1]
             for i in range(4)
         ]
         fused = torch.cat(weighted_bands, dim=1)  # [B, C*4, H/2, W/2]
 
-        # 小波重构
+        # Wavelet reconstruction
         out = self.IWT(fused)
 
-        # 跨窗口交互
+        # Cross-window interaction
         out = out.flatten(2).transpose(1, 2)  # [B, H*W, C]
         out = self.cross_window(out, H, W)
         out = out.transpose(1, 2).view(B, C, H, W)
