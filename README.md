@@ -2,10 +2,6 @@
 
 > **Wavelet feature guided implicit neural representation in fast electron paramagnetic resonance imaging**
 
-[![Python](https://img.shields.io/badge/Python-3.8-blue.svg)](https://www.python.org/)
-[![PyTorch](https://img.shields.io/badge/PyTorch-2.0.1%2Bcu117-ee4c2c.svg)](https://pytorch.org/)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](#)
-
 ---
 
 ## 📖 Overview
@@ -13,15 +9,6 @@
 This repository is a implementation of the paper **"Wavelet-INR: Wavelet feature guided implicit neural representation in fast electron paramagnetic resonance imaging"**.
 
 Electron paramagnetic resonance imaging (EPRI) can guide tumor-targeted radiotherapy through oxygen imaging. However, it is limited by the long scanning time. Sparse sampling and limited-angle sampling reduce scanning time, but they introduce artifacts and cause severe structural distortion. This work focuses on the reconstruction method. As a continuous representation framework, implicit neural representation (INR) encodes target signals as coordinate-based continuous functions. However, INR based on multilayer perceptron (MLP) networks suffers from inherent spectral bias issues. It prioritizes learning low-frequency components while failing to capture fine high-frequency image details. To address this issue, we propose to explicitly embed a wavelet domain prior into the INR framework to directly compensate for spectral bias at the feature level. Specifically, we present a novel Wavelet‑INR architecture, whose core innovation lies in integrating three complementary priors into the MLP: spatial coordinate as geometric prior for modeling pixel-wise relationships, image feature as spatial domain prior, and wavelet feature as frequency domain prior. In addition, we adopt a residual learning strategy. Instead of directly learning the absolute coordinate-to-value mapping, the network predicts the residual of the target image relative to the initial filtered back projection (FBP) image. We systematically evaluate our method on EPRI dataset with three sparse-limited-angle settings: 50, 30, and 10 views. Both quantitative and qualitative results consistently demonstrate that our method achieves superior reconstruction accuracy over comparison methods.
-
-### ✨ Key Highlights
-
-- 🧠 **Novel Wavelet‑INR architecture** — integrates three complementary priors into the MLP:
-  - **Spatial coordinate** as *geometric prior* for modeling pixel-wise relationships
-  - **Image feature** as *spatial domain prior*
-  - **Wavelet feature** as *frequency domain prior*
-- 🔁 **Residual learning strategy** — instead of directly learning the absolute coordinate-to-value mapping, the network predicts the residual of the target image relative to the initial filtered back projection (FBP) image
-- 📊 **Systematic evaluation** on the EPRI dataset with three sparse-limited-angle settings: **50, 30, and 10 views** — both quantitative and qualitative results consistently demonstrate superior reconstruction accuracy over comparison methods
 
 ---
 
@@ -41,9 +28,9 @@ Electron paramagnetic resonance imaging (EPRI) can guide tumor-targeted radiothe
 
 ---
 
-## 🏋️ 训练
+## 🏋️ Training
 
-运行以下命令开始训练：
+Run the following command to start training:
 
 ```bash
 python main.py
@@ -51,9 +38,9 @@ python main.py
 
 ---
 
-## 🧪 测试
+## 🧪 Testing
 
-运行以下命令进行测试：
+Run the following command to test:
 
 ```bash
 python test.py
@@ -61,31 +48,36 @@ python test.py
 
 ---
 
-## 📂 数据集
+## 📂 Dataset
 
-我们提供了测试模体的 **clean** 和 **dirty** 文件：
+We provide **clean** and **dirty** files for a test phantom:
 
-| 类型 | 文件地址 |
+| Type | File path |
 | :---: | :--- |
 | ✅ Clean | `src/data/clean_0.08.mat` |
 | ❌ Dirty | `src/data/dirty_50_0.08.mat` |
 
-> **训练数据集**：Data will be available on request.
+> **Training dataset**：Data will be available on request.
 
 ---
 
-## 🎯 预训练权重
+## 🎯 Pre-trained weights
 
-我们提供了在 **50 views*** 下训练的预训练权重，你可以直接运行测试脚本评估模型性能。
+We provide pretrained weights trained on **50 views***, and you can directly run the test script to evaluate model performance.
 
-| 项目 | 地址 |
+| File | File path |
 | :---: | :--- |
-| 🧠 预训练权重 | `src/model/best_model.pth` |
-| 🧪 测试脚本 | `src/model/test.py` |
+| 🧠 pretrained weights | `src/model/best_model.pth` |
+| 🧪 test script | `src/model/test.py` |
 
 ---
 
-## 📝 备注
+## 🙏 致谢
 
-- 请确保数据集路径与代码中的路径一致。
-- 如有任何问题，欢迎提交 Issue 或联系作者。
+This framework is built on the **EWT** method. We sincerely thank the authors of EWT for their outstanding work:
+
+> J. Li, B. Cheng, Y. Chen, G. Gao, J. Shi, and T. Zeng, "EWT: Efficient Wavelet-Transformer for Single Image Denoising," *Neural Networks*, vol. 177, p. 106378, 2024. [[Paper]](https://doi.org/10.1016/j.neunet.2024.106378)
+
+At the same time, this code uses the **EDSR** module. We sincerely thank the authors of EDSR for their contributions:
+
+> B. Lim, S. Son, H. Kim, S. Nah, and K. Mu Lee, "Enhanced Deep Residual Networks for Single Image Super-Resolution," in *Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition Workshops*, 2017, pp. 136–144. [[Paper]](https://arxiv.org/abs/1707.02921)
