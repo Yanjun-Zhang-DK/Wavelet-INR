@@ -72,7 +72,7 @@ We provide pretrained weights trained on **50 views***, and you can directly run
 
 ---
 
-## 🙏 致谢
+## 🙏 Acknowledgments
 
 This framework is built on the **EWT** method. We sincerely thank the authors of EWT for their outstanding work:
 
