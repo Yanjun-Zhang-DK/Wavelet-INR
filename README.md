@@ -41,5 +41,51 @@ Electron paramagnetic resonance imaging (EPRI) can guide tumor-targeted radiothe
 
 ---
 
-## 📁 Repository Structure
+## 🏋️ 训练
 
+运行以下命令开始训练：
+
+```bash
+python main.py
+```
+
+---
+
+## 🧪 测试
+
+运行以下命令进行测试：
+
+```bash
+python test.py
+```
+
+---
+
+## 📂 数据集
+
+我们提供了测试模体的 **clean** 和 **dirty** 文件：
+
+| 类型 | 文件地址 |
+| :---: | :--- |
+| ✅ Clean | `src/data/clean_0.08.mat` |
+| ❌ Dirty | `src/data/dirty_50_0.08.mat` |
+
+> **训练数据集**：Data will be available on request.
+
+---
+
+## 🎯 预训练权重
+
+我们提供了在 **50 views*** 下训练的预训练权重，你可以直接运行测试脚本评估模型性能。
+
+| 项目 | 地址 |
+| :---: | :--- |
+| 🧠 预训练权重 | `src/model/best_model.pth` |
+| 🧪 测试脚本 | `src/model/test.py` |
+
+---
+
+## 📝 备注
+
+- 请确保数据集路径与代码中的路径一致。
+- 如有任何问题，欢迎提交 Issue 或联系作者。
